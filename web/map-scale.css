@@ -1,0 +1,118 @@
+.atlas-field { overflow: clip; }
+.atlas-field .compass { z-index: 1; }
+.map-world {
+  --map-zoom: 1;
+  --map-inverse: 1;
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  isolation: isolate;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.map-world.zoomed { cursor: grab; touch-action: none; }
+.map-world.dragging, .map-world.dragging button { cursor: grabbing; }
+
+/* The building grows with its level. A small outpost still has a full-size hit target. */
+.atlas-field:not(.defenses) .camp-pin {
+  --fort-size: calc(var(--camp) * var(--fort-scale, 1));
+  width: max(calc(42px * var(--map-inverse)), var(--fort-size) + 6px);
+  height: max(calc(42px * var(--map-inverse)), var(--fort-size) + 6px);
+  min-height: 0;
+}
+.map-world .camp-pin .camp-mark,
+.map-world .camp-pin[data-neutral="true"] .camp-mark {
+  position: relative;
+  width: var(--fort-size);
+  height: var(--fort-size);
+  flex: none;
+  border: 0;
+  background: transparent;
+}
+.map-world .camp-pin[data-neutral="false"] .camp-mark { color: var(--side); }
+.map-world .camp-pin[data-neutral="true"]:not([data-special]) .camp-mark { color: #ede4d6; }
+.map-world .camp-mark svg {
+  display: block;
+  filter: drop-shadow(0 .55px .45px #211b19);
+}
+.fort-seal {
+  position: absolute;
+  top: 14%;
+  display: grid;
+  place-items: center;
+  width: 88%;
+  height: 88%;
+  color: #201d1a;
+  background: var(--side);
+  font-size: calc(.65 * var(--fort-size));
+  border-radius: 50%;
+}
+.map-world.nearby .fort-seal {
+  --seal: clamp(calc(var(--fort-size) * .53), calc(16px * var(--map-inverse)), calc(var(--fort-size) * .75));
+  top: auto;
+  right: -8%;
+  bottom: -6%;
+  width: var(--seal);
+  height: var(--seal);
+  font-size: calc(.7 * var(--seal));
+  box-shadow: 0 0 0 .75px var(--field);
+}
+.atlas-field:not(.defenses) .camp-label {
+  top: calc(50% + var(--fort-size) * .92 + 8px);
+  transform-origin: 50% 0;
+  scale: var(--map-inverse);
+}
+.atlas-field:not(.defenses) .camp-pin[data-neutral="true"] .camp-label {
+  top: calc(50% + var(--fort-size) * .5 + 3px);
+}
+.atlas-field:not(.defenses) .camp-level {
+  left: calc(50% + var(--fort-size) * .4);
+  top: calc(50% - var(--fort-size) * .35 - 11px * var(--map-inverse));
+  transform-origin: 0 0;
+  scale: var(--map-inverse);
+}
+.atlas-field.defenses .camp-pin { scale: var(--map-inverse); }
+#map-world.nearby .camp-pin :is(.camp-label, .camp-level) { visibility: visible; }
+.map-world:not(.nearby) .camp-pin:is([data-level="1"], [data-level="2"]) .fort-seal { display: none; }
+.atlas-field:not(.defenses) .map-world:not(.nearby) .camp-pin:is([data-level="1"], [data-level="2"]) .camp-name::before {
+  content: attr(data-faction);
+  color: var(--side);
+}
+
+.map-controls {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  bottom: 10px;
+  right: 10px;
+  background: #262321f2;
+  border: 1px solid #74675d;
+  border-radius: 8px;
+}
+.map-controls button {
+  font: 400 21px/1 var(--sans);
+  width: 34px;
+  min-height: 32px;
+  border-radius: 6px;
+}
+.map-controls button:disabled { color: #948a80; }
+.map-controls button:nth-child(2) {
+  width: 46px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.map-controls button:enabled:is(:hover, :focus-visible) { background-color: #50483f; }
+@container (max-width: 600px) {
+  .map-world .camp-layer { bottom: 45px; }
+  .map-controls { bottom: 6px; right: 6px; }
+  .map-controls button { width: 38px; min-height: 36px; }
+  .atlas-field .camp-detail { width: min(322px, 100% - 24px); padding: 10px 12px; }
+  .camp-detail #detail-content { max-height: calc(50cqh - 68px); }
+  .camp-detail .detail-title { font-size: 18px; }
+  .camp-detail dl { grid-template-columns: 1fr 1fr; gap: 1px 15px; margin-top: 8px; }
+  .camp-detail dl > div:nth-child(3) { grid-column: 1 / -1; }
+  .camp-detail p { margin-top: 5px; padding-top: 5px; }
+}

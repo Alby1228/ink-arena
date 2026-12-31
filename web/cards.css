@@ -1,0 +1,232 @@
+/* The same embroidered pouch marks the dossier and unclaimed camp prizes. */
+.tactic-stamp {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: currentColor;
+  pointer-events: none;
+}
+.tactic-stamp path + path {
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:is(#tactics, #tactic-dialog, .tactic-marks) [data-tier="common"] { --tier: #d3d1c4; }
+:is(#tactics, #tactic-dialog, .tactic-marks) [data-tier="rare"] { --tier: #8dccff; }
+:is(#tactics, #tactic-dialog, .tactic-marks) [data-tier="legendary"] { --tier: #f5c36c; }
+.tactic-grade, .tactic-site > .tactic-stamp, .tactic-effect > .tactic-stamp { color: var(--tier); }
+#tactics { margin-bottom: -8px; border-top: 1px solid var(--hairline); }
+.tactic-open { width: 100%; min-height: 44px; justify-content: start; }
+.tactic-open strong { font: 700 17px/1.4 var(--serif); }
+.tactic-open .meta { margin-inline-start: auto; }
+.tactic-open .icon { width: 15px; color: var(--soft); }
+.tactic-open:hover :is(.meta, .icon) { color: var(--blue); }
+.tactic-open .tactic-stamp, #tactic-title .tactic-stamp { color: #e6bc7c; }
+
+#tactic-dialog {
+  --pad: 24px;
+  padding: 0;
+  width: min(804px, 100% - 28px);
+  max-height: 86dvh;
+  overflow: hidden;
+}
+#tactic-dialog[open] { display: flex; flex-direction: column; }
+#tactic-dialog header {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex: none;
+  padding-inline: var(--pad) 12px;
+  border-bottom: 1px solid var(--line);
+}
+#tactic-title { flex: 1; outline: none; }
+#tactic-dialog header button {
+  min-height: 60px;
+  position: relative;
+  min-width: 44px;
+}
+#tactic-dialog header [aria-pressed="false"] { color: var(--soft); }
+#tactic-dialog header [aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background-color: var(--blue);
+}
+#tactic-dialog header [aria-pressed]:hover { color: var(--blue); }
+#tactic-dialog header :focus-visible { outline-offset: -4px; }
+#tactic-dialog h3 { display: flex; align-items: center; margin: 16px 0 6px; gap: 10px; }
+#tactic-dialog time { color: var(--soft); font: 400 13px/1.4 var(--sans); white-space: nowrap; }
+#tactic-dialog time, .tactic-open time, .tactic-flag time { font-variant-numeric: tabular-nums; }
+.tactic-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #64615a transparent;
+  overscroll-behavior: contain;
+  padding: 14px var(--pad) 22px;
+}
+.tactic-row {
+  display: grid;
+  grid-template-columns: 72px 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+.tactic-row.meta { padding-block: 0 8px; }
+.tactic-row.meta span:last-child { display: flex; justify-content: space-between; }
+.tactic-identity { display: grid; gap: 4px; }
+.tactic-identity strong {
+  font: 700 17px/1.35 var(--serif);
+  color: color-mix(in srgb, var(--side) 72%, white);
+}
+.tactic-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tactic-card {
+  display: grid;
+  grid-template-columns: 28px auto;
+  gap: 2px 6px;
+  align-content: center;
+  justify-items: start;
+  text-align: left;
+  min-height: 50px;
+  background-color: var(--panel);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--tier) 28%, var(--paper));
+  border-radius: 5px;
+  font: 700 14px/1.35 var(--serif);
+}
+.tactic-card .tactic-stamp { grid-row: span 2; color: var(--tier); width: 28px; height: 28px; }
+.tactic-card small { font: 400 12px/1.25 var(--sans); color: var(--tier); }
+#tactic-dialog .tactic-card:hover { color: var(--ink); border-color: var(--tier); background-color: #3f3e3a; }
+.tactic-sites { display: flex; flex-wrap: wrap; column-gap: 32px; }
+.tactic-site, .tactic-effect { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.tactic-target { gap: 4px; color: var(--ink); }
+.tactic-target .icon { width: 14px; }
+.tactic-effect { border-bottom: 1px solid var(--hairline); }
+.tactic-effect time { margin-left: auto; }
+.tactic-history p { display: flex; align-items: baseline; gap: 12px; }
+.tactic-history time { min-width: 38px; }
+#tactic-dialog .tactic-library h3 { color: var(--tier); font-size: 18px; }
+.tactic-entry {
+  display: grid;
+  grid-template-columns: 44px 84px 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  padding-block: 9px;
+  border-top: 1px solid var(--hairline);
+  line-height: 1.5;
+}
+.tactic-entry:focus { outline: 1px solid var(--tier); outline-offset: 3px; }
+.tactic-entry .tactic-stamp { color: var(--tier); width: 40px; height: 40px; }
+.tactic-entry strong { font: 700 17px/1.4 var(--serif); }
+.tactic-entry small { display: block; color: var(--soft); font: 400 12px/1.5 var(--sans); }
+.tactic-entry p { color: #d7d4cb; }
+
+@media (max-width: 800px) {
+  #tactic-dialog { --pad: 16px; }
+  #tactic-dialog header { padding-right: 4px; gap: 8px; }
+  #tactic-dialog header button { min-height: 52px; }
+  .tactic-row { gap: 12px; grid-template-columns: 70px 1fr 1fr; }
+  .tactic-card { grid-template-columns: 1fr; justify-items: center; padding-block: 5px; }
+  .tactic-card .tactic-stamp { grid-row: auto; width: 21px; height: 21px; }
+  .tactic-target { min-height: 44px; }
+}
+@media (max-width: 555px) {
+  .tactic-row { grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+  .tactic-row > :first-child { grid-column: 1 / -1; }
+  .tactic-row.meta > :first-child { display: none; }
+  .tactic-row.meta { position: sticky; top: -14px; background: var(--paper); padding-block: 10px; z-index: 1; }
+  .tactic-identity { display: flex; align-items: center; gap: 10px; }
+  .tactic-list { display: flex; flex-direction: column; gap: 4px; align-self: start; }
+  .tactic-card {
+    display: flex;
+    justify-content: start;
+    gap: 6px;
+    min-height: 44px;
+    padding: 5px 8px;
+  }
+  .tactic-card small { margin-left: auto; }
+  .tactic-effect { font-size: 13px; gap: 5px; }
+  .tactic-effect .tactic-stamp { width: 18px; height: 18px; }
+  .tactic-effect .meta { font-size: 12px; }
+  .tactic-entry { grid-template-columns: 38px 68px 1fr; gap: 8px; }
+  .tactic-entry strong { font-size: 16px; }
+  .tactic-entry .tactic-stamp { width: 34px; height: 34px; }
+}
+@media (max-width: 360px) {
+  #tactic-dialog { --pad: 10px; width: calc(100% - 14px); }
+  .tactic-card { padding-inline: 4px; gap: 3px; }
+  .tactic-effect { gap: 4px; }
+  .tactic-effect .tactic-stamp { display: none; }
+  .tactic-row.meta { font-size: 12px; }
+}
+
+/* Zones are projected in world units. Labels counter-scale with the camera. */
+.tactic-areas { position: absolute; inset: 0; pointer-events: none; }
+.tactic-zone {
+  position: absolute;
+  translate: -50% -50%;
+  color: #ffac86;
+}
+.tactic-zone[data-kind="flood"] { color: #95d7ff; }
+.tactic-zone[data-kind="scout"] { color: #8fe4bc; }
+.tactic-zone > svg { display: block; width: 100%; height: 100%; }
+.tactic-zone > svg > * {
+  stroke: currentColor;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  fill: none;
+}
+.tactic-zone circle {
+  fill: currentColor;
+  fill-opacity: .1;
+  stroke-opacity: .76;
+  stroke-dasharray: 5 5;
+}
+.tactic-zone path { stroke-width: 1.5; stroke-opacity: .48; }
+.tactic-zone[data-kind="flood"] circle { fill-opacity: .23; stroke-dasharray: none; }
+.tactic-zone[data-kind="scout"] circle { fill-opacity: .045; stroke-dasharray: 2 6; }
+.tactic-flag, .tactic-marks {
+  display: flex;
+  position: absolute;
+  align-items: center;
+  gap: 3px;
+  scale: var(--map-inverse, 1);
+}
+.tactic-flag {
+  left: 50%;
+  top: 4%;
+  translate: -50% -50%;
+  white-space: nowrap;
+  padding: 1px 4px;
+  background: #262322ee;
+  border-radius: 4px;
+  font: 600 12px/1.5 var(--sans);
+}
+.tactic-flag .tactic-stamp { width: 16px; height: 16px; }
+.tactic-zone:is([data-kind="demolish"], [data-kind="wildfire"]) .tactic-flag { top: calc(21px * var(--map-inverse, 1)); }
+.tactic-marks {
+  bottom: calc(50% + var(--fort-size, 20px) * .32);
+  right: calc(50% + var(--fort-size, 20px) * .32);
+  transform-origin: 100% 100%;
+  gap: 0;
+}
+.tactic-marks .tactic-grade {
+  display: block;
+  padding: 2px;
+  border: 1px solid var(--tier);
+  border-radius: 50%;
+  background: #302720;
+}
+.tactic-marks .tactic-stamp { width: 16px; height: 16px; }
+.defenses .tactic-marks { bottom: auto; right: -5px; top: -14px; scale: none; }
+@container (max-width: 555px) {
+  .tactic-marks .tactic-stamp { width: 12px; height: 12px; }
+  .tactic-marks .tactic-grade { padding: 1px; }
+  .tactic-flag { font-size: 11px; }
+  .tactic-flag .tactic-stamp { width: 12px; height: 12px; }
+  .tactic-zone:is([data-kind="demolish"], [data-kind="wildfire"]) .tactic-flag .tactic-stamp { display: none; }
+}

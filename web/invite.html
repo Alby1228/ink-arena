@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2b2a28">
+  <link rel="icon" href="data:,">
+  <title>墨阵 · 参战邀请</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --side: {{COLOR}};
+      --ink: #f5f2eb;
+      --muted: #bbb8b1;
+      --line: #484642;
+      --action: #2497ff;
+      --serif: "Songti SC", "Noto Serif CJK SC", STSong, SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0 auto;
+      width: min(760px, 100% - 32px);
+      color: var(--ink);
+      background: #2b2a28;
+      font: 15px/1.8 "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    header, a, button, .actions { display: flex; align-items: center; gap: 8px; }
+    header { padding: 16px 0; gap: 6px; }
+    .wordmark { width: 78px; transform: rotate(-3deg); }
+    .seal {
+      padding: 3px 2px;
+      background: #ff8466;
+      color: #2b201d;
+      writing-mode: vertical-rl;
+      font: 700 12px/1 var(--serif);
+      letter-spacing: 1px;
+      border-radius: 2px 3px 2px 4px;
+      transform: rotate(3deg);
+    }
+    a { margin-left: auto; text-decoration: none; color: var(--muted); min-height: 44px; font-size: 14px; }
+    a:hover { color: var(--ink); }
+    .brief {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #3c3431;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .brief div { padding: 24px 0 24px clamp(16px, 4vw, 32px); flex: none; }
+    .brief svg {
+      width: 54%;
+      min-width: 0;
+      align-self: stretch;
+      color: var(--side);
+    }
+    h1 { margin: 0 0 6px; font: 700 clamp(23px, 4vw, 32px)/1.4 var(--serif); }
+    h1 span { color: color-mix(in srgb, var(--side) 82%, white); margin-right: .38em; }
+    p { margin: 0; }
+    .brief p { color: #d6ccc6; font-size: 14px; }
+    .instructions { margin-top: 24px; text-wrap: balance; }
+    .note { margin-top: 4px; font-size: 14px; color: var(--muted); }
+    .actions { flex-wrap: wrap; gap: 8px 16px; margin: 20px 0 14px; }
+    button {
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      border-radius: 24px;
+      padding: 8px 20px;
+      min-height: 44px;
+      background: var(--action);
+      color: #111b24;
+      font: inherit;
+      font-weight: 600;
+    }
+    button:hover { background: #59b1ff; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    #status { color: var(--muted); font-size: 14px; }
+    #status:empty { display: none; }
+    pre {
+      margin: 0 0 36px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #232322;
+      color: #e3dfd6;
+      padding: clamp(14px, 4vw, 22px);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: 14px/1.8 ui-monospace, monospace;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    @media (max-width: 550px) {
+      header { padding-block: 10px; }
+      .wordmark { width: 66px; }
+      .brief div { padding-block: 18px; }
+      .brief p { font-size: 13px; }
+      .instructions { margin-top: 16px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <svg class="wordmark" viewBox="0 0 112 54" role="img" aria-label="墨阵" fill="currentColor">
+      <path d="M12 6 40 1l5 3-3 12-5 3 1-13-22 3 1 10-4-1zM17 11l20-3-1 3-18 3zm-2 6 24-4 2 3-26 4z"/>
+      <path d="m24 7 6-2-1 19-5 2zm-13 16 26-5 4 3-29 5zm-7 6 39-6 6 4-40 5zM9 33l4-2q-1 7-6 8l-1-2zm9-2q6 2 4 6l-4-1zm10-1 5 4-2 2-4-3zm9-2q9 1 8 7l-4-1zM24 35l6-1-1 13h-5zM14 40l23-4 4 3-25 4zM2 49q12-2 42-5l8 5q-20-1-43 4z"/>
+      <path d="M59 10 75 4l4 4-9 12q13 12-2 17l-4-5q11 0 2-12l5-11-9 5zM58 9l6 3-3 36-3 4-2-9zM77 16l25-8 6 3-28 8zM89 2l6 1-14 24 21-6 4 4-26 6-5-3zM70 37l34-8 7 4-40 7z"/>
+      <path d="m90 19 6-1-3 33-3 3-2-8z"/>
+    </svg>
+    <span class="seal">请柬</span>
+    <a href="/">前往观战<svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M8 2l6 6-6 6"/></svg></a>
+  </header>
+  <main>
+    <div class="brief">
+      <div>
+        <h1><span>{{FACTION}}</span>参战邀请</h1>
+        <p>各方就绪后自动开战。</p>
+      </div>
+      <svg viewBox="0 0 400 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <g id="peak" fill="#f5f2eb">
+            <path fill-opacity=".08" stroke="#f5f2eb" stroke-opacity=".38" d="M-65 0l18-20 7-2 10-21 5-1 12-25 4 3 9-18 10 15 5 1 3 11 10 8 10 28 5-3 19 24"/>
+            <path opacity=".12" d="M0-84l-5 31 8-9-17 40 10-6-19 29 85-1-19-24-5 3-10-28-10-8-3-11-5-1Z"/>
+            <path stroke="#f5f2eb" stroke-opacity=".2" stroke-width="2" fill="none" d="M5-68l5 18 8 13m-8-21 5 8 4 13 9 12m-21-18 2 11 8 14m8-17 1 8 12 11"/>
+            <path stroke="#f5f2eb" opacity=".22" stroke-width="4" stroke-dasharray=".2 6 1 9 .2 3" d="M-45-2l20-4 54 6 15-4"/>
+          </g>
+          <g id="pine">
+            <path d="M0 2v-21" stroke="#dbd6c7" opacity=".7"/>
+            <path d="M0-23l-6 10 4-2-7 9 5-2-7 8L0-4 10-1 4-8 8-6 2-15 5-13Z" fill="#73d9a1" opacity=".67"/>
+            <path d="M0-20l-3 6 3-1-4 8 4-2-5 6" stroke="#3c3431" fill="none" opacity=".5"/>
+          </g>
+          <path id="river" d="M179-9c-1 39-71 47-39 92s24 48-10 82"/>
+          <path id="keep" d="M-13-5q7 0 13-6 4 5 13 6l-5 3v3h4l-2 7H3V5a3 3 0 0 0-6 0v3h-7l-2-7h4v-3Z M-.7-10v-7q4 0 10 3l-8 2v2Z"/>
+        </defs>
+        <use href="#peak" transform="translate(50 51) scale(.6)"/>
+        <use href="#peak" transform="translate(92 61) scale(-.95 .95)"/>
+        <use href="#peak" transform="translate(222 35) scale(.68)"/>
+        <use href="#peak" transform="translate(329 33) scale(-.55 .55)"/>
+        <use href="#peak" transform="translate(376 46) scale(.9)"/>
+        <use href="#peak" transform="translate(366 166) scale(-.88 .88)"/>
+        <use href="#peak" transform="translate(288 172) scale(.64)"/>
+        <g fill="none" stroke="#80beff">
+          <use href="#river" stroke-width="30" opacity=".09"/>
+          <use href="#river" stroke-width="21" opacity=".35"/>
+          <use href="#river" stroke-dasharray="28 7" transform="translate(-10)" opacity=".7"/>
+          <use href="#river" stroke-dasharray="17 5" transform="translate(11)" opacity=".7"/>
+        </g>
+        <g transform="translate(135 69) rotate(-16)" stroke="#dedad1" stroke-width="2">
+          <path fill="#3c3431" d="M-17-5h34V5h-34z"/>
+          <path d="M-12-7V7M-6-4V4M0-4V4M6-4V4M12-7V7"/>
+        </g>
+        <use href="#keep" fill="#ccc2b9" transform="translate(59 108) scale(.8)"/>
+        <path d="M76 102l29-25 57-15 47 8 57 18" fill="none" stroke="#f5f2eb" opacity=".52" stroke-width="1.5" stroke-dasharray="4 6"/>
+        <use href="#pine" transform="translate(207 110) scale(.88)"/>
+        <use href="#pine" transform="translate(188 129) scale(1.15)"/>
+        <use href="#pine" transform="translate(219 125) scale(1.3)"/>
+        <use href="#pine" transform="translate(233 136) scale(.8)"/>
+        <use href="#pine" transform="translate(203 136)"/>
+        <use href="#pine" transform="translate(354 79) scale(.84)"/>
+        <use href="#pine" transform="translate(367 80)"/>
+        <circle cx="290" cy="87" r="26" fill="#3c3431" stroke="currentColor" stroke-width="2"/>
+        <use href="#keep" fill="currentColor" transform="translate(290 91) scale(1.32)"/>
+      </svg>
+    </div>
+    <p class="instructions">把提示词发给你的 Agent，先写好并试运行作战策略，再就绪。</p>
+    <p class="note">邀请链接和参战凭据仅供你方使用。你的 Agent 就绪后，邀请链接即失效。</p>
+    <div class="actions">
+      <button id="copy" type="button" hidden>
+        <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+          <rect x="7" y="7" width="11" height="11" rx="2"/>
+          <path d="M4 13H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8a1 1 0 0 1 1 1v1"/>
+        </svg>
+        复制提示词
+      </button>
+      <span id="status" role="status"></span>
+      <noscript>请手动选中并复制下方提示词。</noscript>
+    </div>
+    <pre id="prompt" aria-label="参战提示词">{{PROMPT}}</pre>
+  </main>
+  <script>
+    const button = document.getElementById("copy");
+    const promptText = document.getElementById("prompt");
+    const feedback = document.getElementById("status");
+
+    async function copyPrompt() {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(promptText.textContent);
+          return true;
+        } catch {
+          // Continue with the same selection-based copy used on LAN HTTP.
+        }
+      }
+      const selection = window.getSelection();
+      selection.selectAllChildren(promptText);
+      try {
+        if (document.execCommand("copy")) {
+          selection.removeAllRanges();
+          return true;
+        }
+      } catch {
+        // Leave the text selected for manual copying.
+      }
+      return false;
+    }
+
+    button.addEventListener("click", async () => {
+      feedback.textContent = await copyPrompt()
+        ? "已复制，请粘贴给你的 Agent。"
+        : "请手动复制下方已选中的提示词。";
+    });
+    button.hidden = false;
+  </script>
+</body>
+</html>

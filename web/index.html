@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#292826">
+  <title>墨阵 · 实时观战</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23a53224' rx='4' width='32' height='32'/%3E%3Ctext x='3' y='25' fill='white' font-size='26'%3E墨%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/spectator.css">
+  <link rel="stylesheet" href="/map-scale.css">
+  <link rel="stylesheet" href="/cards.css">
+  <script type="module" src="/spectator.js"></script>
+</head>
+<body>
+  <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="fort" viewBox="0 0 30 30">
+      <path fill="currentColor" d="M3 20h4v-3h16v3h4l-2 7h-7v-4q-3-3-6 0v4H5zm-1-6q8 0 13-7 5 6 13 7l-5 3H6zM14 9V2q4-1 10 2l-8 2v3z"/>
+    </symbol>
+    <symbol id="capital" viewBox="0 0 40 36">
+      <g fill="currentColor">
+        <path d="M20 0l3 5q7 5 14 3l-4 5H7L3 8q7 2 14-3zM10 14h20v5H10zM1 17l8 3h22l8-3-3 7H4zM6 25h28v6H23v-3a3 3 0 0 0-6 0v3H6zM1 35l3-3h32l3 3H1z"/>
+        <path d="M14 14v5m6-5v5m6-5v5M10 25v6m20-6v6" fill="none" stroke="#3c3431" stroke-width="2"/>
+      </g>
+    </symbol>
+    <symbol id="granary" viewBox="0 0 40 36">
+      <path fill="currentColor" d="M17 0h6l-1 4Q29 8 39 15H1Q12 7 18 4zM6 17h28v5H6zm0 7h28v6H6zm3 7h4v4H9zm18 0h4v4h-4z"/>
+      <path d="M15 17v13m10-13v13" stroke="#3c3431" stroke-width="2"/>
+    </symbol>
+    <symbol id="stable" viewBox="0 0 40 36">
+      <path fill="currentColor" d="M17 2l6 5 5-4-1 6q9 4 10 16l-4-3 2 10H12q12-8 10-15l-7 3-6 6-5-2-1-5 9-9-4 1 6-6 4 1z"/>
+      <path d="M12 13l3-1m9-3q6 5 6 14" fill="none" stroke="#3c3431" stroke-width="2"/>
+    </symbol>
+    <symbol id="fortress" viewBox="0 0 40 36">
+      <path fill="currentColor" d="M1 34l3-12V4h5v5h4V4h5v5h4V4h5v5h4V4h5v18l3 12H25v-9a5 5 0 0 0-10 0v9z"/>
+      <path d="M3 14h34M9 21v5m22-5v5" stroke="#3c3431" stroke-width="2"/>
+    </symbol>
+    <symbol id="watchtower" viewBox="0 0 40 36">
+      <path fill="currentColor" d="M20 0Q27 7 36 8l-4 3H8L4 8Q13 7 20 0zM9 12h4v7H9zm18 0h4v7h-4zm-11 0h8v7h-8zM5 18h30l-3 4H8zM12 22h16l3 12H9z"/>
+      <path d="m14 23 12 10m0-10L14 33" stroke="#3c3431" stroke-width="2"/>
+    </symbol>
+    <symbol id="flag" viewBox="0 0 24 24">
+      <path d="M5 22V3m0 1c6-5 9 5 17 0l-3 5 2 5c-7 4-10-5-16-1"/>
+      <path d="M2 22h6M5 2v1"/>
+    </symbol>
+    <symbol id="scroll" viewBox="0 0 24 24">
+      <path d="M6 4h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 1 1 4 0v2H2M16 21a2 2 0 0 1 0-4h6M9 10h7m-7 3h5"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24">
+      <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+      <path d="M5 9q2-1 4 0m-4 4q2-1 4 0m6-4q2-1 4 0m-4 4q2-1 4 0"/>
+    </symbol>
+    <symbol id="enter" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="leave" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="mountains" viewBox="0 0 24 24">
+      <path d="m2 18 5-9 2 4 5-10 8 15M4 20h16M11.5 8l2.5 2 2.5-2M8 15l1-2"/>
+    </symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11q0 7 8.5 11 8.5-4 8.5-11V5.5zM12 7v10m-4-7h8"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 19 20 4M10 4h10v10M4 13l3 3 3 3"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24">
+      <path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/>
+    </symbol>
+    <symbol id="supply" viewBox="0 0 24 24">
+      <path d="M4 14 8 5h8l4 9M2 14h20v3H2zM11 6v8m5-8v8"/>
+      <circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>
+    </symbol>
+    <symbol id="inspect" viewBox="0 0 24 24">
+      <path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/>
+    </symbol>
+    <symbol id="share" viewBox="0 0 24 24">
+      <circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/>
+      <path d="M8 10.5l7.5-4M8 13.5l7.5 4"/>
+    </symbol>
+    <symbol id="trooper" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M7 1h2v1q4 1 4 4l2 1H1l2-1q0-3 4-4zM5 8h6q0 3-3 3T5 8m-3 7q0-3 3-4l3 2 3-2q3 1 3 4z"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="identity">
+      <h1 aria-label="墨阵观战">
+        <svg class="wordmark" viewBox="0 0 112 54" aria-hidden="true" fill="currentColor">
+          <path d="M12 6 40 1l5 3-3 12-5 3 1-13-22 3 1 10-4-1zM17 11l20-3-1 3-18 3zm-2 6 24-4 2 3-26 4z"/>
+          <path d="m24 7 6-2-1 19-5 2zm-13 16 26-5 4 3-29 5zm-7 6 39-6 6 4-40 5zM9 33l4-2q-1 7-6 8l-1-2zm9-2q6 2 4 6l-4-1zm10-1 5 4-2 2-4-3zm9-2q9 1 8 7l-4-1zM24 35l6-1-1 13h-5zM14 40l23-4 4 3-25 4zM2 49q12-2 42-5l8 5q-20-1-43 4z"/>
+          <path d="M59 10 75 4l4 4-9 12q13 12-2 17l-4-5q11 0 2-12l5-11-9 5zM58 9l6 3-3 36-3 4-2-9zM77 16l25-8 6 3-28 8zM89 2l6 1-14 24 21-6 4 4-26 6-5-3zM70 37l34-8 7 4-40 7z"/>
+          <path d="m90 19 6-1-3 33-3 3-2-8z"/>
+        </svg>
+        <span class="seal">观战</span>
+      </h1>
+    </div>
+    <div class="scoreboard">
+      <span class="connection" id="connection" role="status"><span id="phase">连接中</span></span>
+      <time id="elapsed" aria-label="战场时间">—</time>
+    </div>
+    <div class="actions">
+      <button id="share-open" aria-label="分享观战" title="分享观战" aria-haspopup="dialog">
+        <svg class="icon"><use href="#share"/></svg><span>分享观战</span>
+      </button>
+      <button id="rules-open" aria-label="观战指南" title="观战指南" aria-haspopup="dialog">
+        <svg class="icon"><use href="#book"/></svg><span>观战指南</span>
+      </button>
+      <button id="fullscreen" aria-label="全屏" title="全屏" hidden><svg class="icon"><use href="#enter"/></svg></button>
+      <button id="pause" aria-pressed="false" disabled title="只暂停当前画面">
+        <span class="pause-symbol" aria-hidden="true"></span><span id="pause-label">暂停画面</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="room">
+    <section class="atlas" aria-label="战场地图">
+      <header class="battle-heading">
+        <h2 id="map-title">墨峡</h2>
+        <button id="capital-watch" class="capital-watch" aria-controls="camp-detail" hidden>
+          <span class="siege"><span id="capital-holder"></span>
+            <span class="hold-time"><b id="held-time"></b><span id="required-time"></span></span>
+          </span>
+          <span id="capital-state"></span>
+          <span class="capital-location"><svg class="icon"><use href="#capital"/></svg><strong id="capital-name"></strong><svg class="icon"><use href="#inspect"/></svg></span>
+        </button>
+      </header>
+      <div class="atlas-field compact" id="atlas-field">
+        <div class="compass" aria-hidden="true"><span>北</span>
+          <svg viewBox="0 0 68 68">
+            <g fill="none" stroke="currentColor" stroke-width=".8">
+              <circle cx="34" cy="34" r="24"/><circle cx="34" cy="34" r="21" stroke-dasharray="1 3.123"/>
+              <path d="M18 18l32 32m0-32L18 50M2 34h64M34 3v62"/>
+              <path d="M34 5l6 23 20 6-20 6-6 23-6-23-20-6 20-6z" fill="#3c3431"/>
+            </g>
+            <path d="M34 5v29l6-6zM60 34H34l6 6zM34 63V34l-6 6zM8 34h26l-6-6z" fill="currentColor"/>
+            <circle cx="34" cy="34" r="3" fill="currentColor"/>
+          </svg>
+        </div>
+        <div id="map-world" class="map-world">
+          <canvas id="marks" aria-hidden="true"></canvas>
+          <div class="camp-layer" id="camp-layer"></div>
+        </div>
+        <button class="focus-clear" id="focus-clear" hidden>
+          <span id="focus-label"></span><svg class="icon"><use href="#close"/></svg>
+        </button>
+        <div class="camp-detail" id="camp-detail" role="region" aria-label="营地详情" hidden>
+          <button id="detail-close" aria-label="关闭营地详情"><svg class="icon"><use href="#close"/></svg></button>
+          <div id="detail-content"></div>
+        </div>
+      </div>
+      <footer class="atlas-footer">
+        <div class="mode" role="group" aria-label="地图模式">
+          <button id="terrain" aria-pressed="true"><svg class="icon"><use href="#mountains"/></svg>战场</button>
+          <button id="defenses" aria-pressed="false"><svg class="icon"><use href="#shield"/></svg>布防</button>
+        </div>
+        <label class="perspective">
+          <svg class="icon"><use href="#eye"/></svg>
+          <select id="view-as" aria-label="观战视角" disabled><option value="">全图视角</option></select>
+        </label>
+        <label class="map-labels">
+          <input type="checkbox" id="show-labels" role="switch">
+          <span>全部营名</span>
+        </label>
+        <div class="supply" id="supply-routes" aria-label="皇城粮道" hidden>
+          <span><svg class="icon"><use href="#supply"/></svg>粮道</span>
+          <div id="supply-links"></div>
+        </div>
+      </footer>
+    </section>
+
+    <aside class="intel" aria-label="战况情报">
+      <p id="public-note" class="meta" hidden>公开视角隐藏兵力。打开房主启动时生成的完整观战链接可切换视角。</p>
+      <section class="factions" aria-labelledby="factions-heading">
+        <header class="section-heading">
+          <h2 id="factions-heading"><svg class="icon"><use href="#flag"/></svg>阵营态势</h2>
+          <span class="meta" id="faction-count"></span>
+        </header>
+        <div class="territory" id="territory" aria-hidden="true"></div>
+        <ul class="key" aria-label="战场统计">
+          <li><span class="occupied-symbol"></span>已占<b id="owned">—</b></li>
+          <li><svg class="icon"><use href="#fort"/></svg>无主<b id="neutral">—</b></li>
+          <li id="army-totals"><button id="see-armies" aria-controls="armies" title="查看各队兵种与去向"><svg class="icon"><use href="#arrow"/></svg>行军<b id="marches">—</b><span>伏兵</span><b id="ambushes">—</b></button></li>
+        </ul>
+        <table aria-label="各军兵力，点选阵营可聚焦">
+          <thead><tr>
+            <th scope="col">阵营</th><th scope="col">营地</th>
+            <th scope="col" title="驻军、行军与林中伏兵人数之和">总兵力</th>
+            <th scope="col" title="正在行军的士兵人数">在途</th>
+            <th scope="col" title="血量与驻军之和不超过 5 的营地">薄弱</th>
+          </tr></thead>
+          <tbody id="faction-rows"></tbody>
+        </table>
+        <p class="meta" id="faction-empty">正在读取阵营</p>
+        <div id="tactics" hidden></div>
+      </section>
+      <section class="chronicle" aria-labelledby="events-heading">
+        <header class="section-heading">
+          <h2 id="events-heading"><svg class="icon"><use href="#scroll"/></svg><span id="events-title">战场纪事</span></h2>
+          <div class="filters" id="filters" role="group" aria-label="筛选战报">
+            <button id="all-events" aria-pressed="true">全部</button>
+            <button id="key-events" aria-pressed="false" title="只看占领、锦囊使用、粮道变化、出局和胜负">关键</button>
+            <button id="army-events" aria-pressed="false" aria-controls="armies">动向</button>
+          </div>
+        </header>
+        <ol id="events" tabindex="0" aria-label="战报与开局部署"></ol>
+        <ol id="armies" tabindex="0" aria-label="在途部队、伏兵与浮桥" hidden></ol>
+        <p class="deployment-note" id="deployment-note" hidden></p>
+        <p class="meta" id="event-empty">正在读取战报</p>
+      </section>
+    </aside>
+  </main>
+  <dialog id="share-dialog" aria-labelledby="share-heading">
+    <button id="share-close" aria-label="关闭分享"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="share-heading"><svg class="icon"><use href="#share"/></svg>分享观战</h2>
+    <p id="share-note"></p>
+    <div class="share-link">
+      <input id="share-url" aria-label="观战链接" readonly>
+      <button id="share-copy">复制链接</button>
+    </div>
+    <p id="share-status" role="status"></p>
+  </dialog>
+  <dialog id="rules" aria-labelledby="rules-heading">
+    <button id="rules-close" aria-label="关闭观战指南"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="rules-heading"><svg class="icon"><use href="#book"/></svg>观战指南</h2>
+    <h3>看懂战局</h3>
+    <p>打开「全部营名」可查看普通无主营地的名称与等级。点阵营聚焦该军，点营地查看驻军、血量和来军。点「动向」查看部队去向和伏兵，点队伍即可在地图上定位。</p>
+    <p>营地的角标数字是等级，军印外圈表示血量，金色外弧表示升级进度。巡逻小兵代表驻军，人数以数字为准。布防图的盾牌表示血量，兵俑表示驻军。</p>
+    <p>总兵力包括驻军、行军和伏兵。兵力条以当前可见的最大总兵力为基准。营地血量与驻军相加不超过 5 时标为「薄弱」。关键战报显示最近的占领、锦囊使用、粮道变化、出局和胜负。</p>
+    <h3>观战与行军</h3>
+    <p>墨峡纵横 1920 × 1280。滚轮或双指缩放，拖动画面平移，双击营地聚焦。营地随等级从军帐扩建为城池。</p>
+    <p>部队自动绕山、沿桥渡河。墨绿松林可设伏，河上踏石标记浅滩。每次出征可另选兵种，到营后归入驻军。</p>
+    <p><strong>步兵</strong> 每秒 40，能穿林设伏，伏兵与经过的敌兵一对一抵消，也可出林进攻。<strong>轻骑</strong> 每秒 64，须绕开树林。</p>
+    <p><strong>工兵</strong> 每秒 35.2。至少 3 人且指定浅滩时，可消耗 2 人用 1 秒架起浮桥。各军共用 20 秒，已出发的部队仍走原路。</p>
+    <h3>战争迷雾</h3>
+    <p>用地图下方的视角菜单切换全图或阵营。在阵营视角下，营地归属和等级始终可见，「？」代表视野外的情报，「—」代表无法统计。行军和伏兵按可见队数统计。</p>
+    <p>营地视野半径 440，行军 240，伏兵 200，瞭望塔 600。发现敌方伏兵需进入同一片树林，或由瞭望塔覆盖。</p>
+    <h3>锦囊与地形</h3>
+    <p>开局各得一张锦囊，每 30 秒三选一。手牌最多三张，使用后全军冷却 10 秒。每 45 秒有两座营地出现锦囊，手牌有空位的部队先到先得。</p>
+    <p>普通锦囊用于调动、征兵和侦察。稀有锦囊可攻营、射杀敌兵、拖慢行军或换取援军。传说锦囊能断桥、引洪或烧林，20 秒后地形恢复。旧路线保留，洪水会影响双方在途部队。</p>
+    <section id="special-guide" hidden>
+      <h3>特殊营地</h3>
+      <p>点击下方营地可在地图上定位。地图上标有「道」的两座粮道营负责向皇城运粮，粮仓则提高全军产兵速度。</p>
+      <div id="special-list"></div>
+    </section>
+    <h3>攻守与升级</h3>
+    <p id="neutral-guide" hidden>无主营地开局随机为 1 至 5 级，满血且无驻军。每座主营附近至少有两座 1 级无主营地。</p>
+    <p>双方士兵一对一抵消，余兵每人消耗自身扣除营地 1 血。营地归零后易主，保留等级并恢复到 1 血。余兵先补到本级满血，再驻扎。</p>
+    <p>己方可投入 1 兵补 1 血，超过常规满血后继续积累，达到门槛即升级，失血不降级。无主营地不产兵。</p>
+    <table aria-label="等级与产兵规则">
+      <thead><tr><th>等级</th><th>满血</th><th>升级血量</th><th>基础产兵 / 秒</th><th>停产人数</th></tr></thead>
+      <tbody id="levels"></tbody>
+    </table>
+    <h3>观战与胜负</h3>
+    <p>各军 AI 全部就绪后开战，随后可随时下令。失去最后一座营地的阵营全军覆没。消灭其他阵营即可获胜。<span id="capital-rule"></span></p>
+    <p>暂停只影响你的画面，恢复时会回到最新战局。按 Esc 可收起营地详情或取消聚焦。</p>
+  </dialog>
+  <noscript>请启用 JavaScript 观看实时战场。</noscript>
+</body>
+</html>
